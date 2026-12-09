@@ -16,6 +16,7 @@ This repository contains the laboratory implementations for the **Basics of Web 
 | 01 | **Digital Library Management System** | Kotlin OOP, `data class`, `MutableList`, sorting & filtering | [`Main.kt`](./exercise-01/Main.kt) |
 | 02 | **Task List Screen (Static)** | Static Jetpack Compose UI, `Column`, `Row`, `Card`, `Checkbox`, `@Preview` | [`MainActivity.kt`](./exercise-02/MainActivity.kt) · [Preview](./exercise-02/preview.png) |
 | 03 | **Task List Screen Extension** | Compose State (`mutableStateOf`), `LazyColumn`, live search, custom theme colors | [`MainActivity.kt`](./exercise-03/MainActivity.kt) · [`Task.kt`](./exercise-03/Task.kt) · [Preview](./exercise-03/preview.png) |
+| 04 | **Task Details & Screen Navigation** | `NavHost`, `NavController`, route arguments (`details/{taskId}`), `popBackStack()` | [`MainActivity.kt`](./exercise-04/MainActivity.kt) · [`Navigation.kt`](./exercise-04/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-04/Task.kt) |
 
 ---
 
@@ -29,11 +30,19 @@ basics_of_web_and_mobile_application/
 ├── exercise-02/
 │   ├── MainActivity.kt
 │   └── preview.png
-└── exercise-03/
+├── exercise-03/
+│   ├── MainActivity.kt
+│   ├── Task.kt
+│   ├── tasklist.png
+│   └── preview.png
+└── exercise-04/
     ├── MainActivity.kt
+    ├── Navigation.kt
+    ├── TaskDetailsScreen.kt
     ├── Task.kt
     ├── tasklist.png
-    └── preview.png
+    ├── preview_list.png
+    └── preview_details.png
 ```
 
 ---
@@ -137,6 +146,40 @@ flowchart TD
 
 ---
 
+## 🧭 Exercise 04: Task Details & Screen Navigation
+
+Extends the application with multi-screen navigation using **Jetpack Compose Navigation** (`androidx.navigation:navigation-compose:2.8.9`), allowing users to open a dedicated details view for any task and navigate back ([`exercise-04/Navigation.kt`](./exercise-04/Navigation.kt), [`exercise-04/TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt), [`exercise-04/MainActivity.kt`](./exercise-04/MainActivity.kt)).
+
+### 🔀 Navigation Graph
+
+```mermaid
+flowchart LR
+    APP["AppNavigation() (rememberNavController + shared tasks)"] --> LIST["Route: 'list' (TaskListScreen)"]
+    LIST -- "Click TaskItem card -> navigate('details/{taskId}')" --> DETAILS["Route: 'details/{taskId}' (TaskDetailsScreen)"]
+    DETAILS -- "Click 'Back' -> popBackStack()" --> LIST
+```
+
+### ✨ Key Features
+
+* **`TaskDetailsScreen(task, on_back)` (`TaskDetailsScreen.kt`):**
+  * Displays the `"Task Details"` heading, task title, due date, completion status (`Status: Done` / `Status: Not done`), and `Task ID: {id}`.
+  * Anchors a full-width `"Back"` button at the bottom of the screen via `Modifier.weight(1f)`.
+* **`AppNavigation()` (`Navigation.kt`):**
+  * Instantiates `nav_controller = rememberNavController()` and hoists the shared `tasks` list (`create_tasks()`).
+  * Configures a `NavHost` with `"list"` as `startDestination` and `"details/{taskId}"` for task details, resolving the selected `Task` by ID and supporting single-top navigation (`launchSingleTop = true`).
+* **Updated `TaskItem(task, on_click)` (`MainActivity.kt`):**
+  * Tapping a task card invokes `on_click` to open its details screen, while the `Checkbox` continues to toggle `task.is_done.value` directly.
+  * Preserves the search query across navigation using `rememberSaveable`.
+
+### 📸 Previews
+
+<p>
+  <img src="./exercise-04/preview_list.png" alt="Exercise 04 Task List Screen" width="260" />
+  <img src="./exercise-04/preview_details.png" alt="Exercise 04 Task Details Screen" width="260" />
+</p>
+
+---
+
 ## ⚙️ How to Run
 
 1. **Clone the repository:**
@@ -148,5 +191,5 @@ flowchart TD
 2. **Exercise 01 (Kotlin Console):**
    * Open [`exercise-01/Main.kt`](./exercise-01/Main.kt) in [Kotlin Playground](https://play.kotlinlang.org/) or Android Studio / IntelliJ IDEA and execute `main()`.
 
-3. **Exercises 02 & 03 (Android / Jetpack Compose):**
-   * Open the corresponding project in **Android Studio**, allow Gradle sync to complete, and inspect `TaskListScreenPreview` in **Split / Design** mode or launch on an Android emulator/device.
+3. **Exercises 02, 03 & 04 (Android / Jetpack Compose):**
+   * Open the corresponding project in **Android Studio**, allow Gradle sync to complete, and inspect the `@Preview` composables in **Split / Design** mode or launch on an Android emulator/device.
