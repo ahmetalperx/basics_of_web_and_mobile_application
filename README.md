@@ -1,23 +1,46 @@
-# Basics of Web and Mobile Application
+<div align="center">
 
-![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android%20Studio-IDE-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)
-![FERIT Osijek](https://img.shields.io/badge/FERIT-Osijek-005A9C?style=for-the-badge)
+# 📱 Basics of Web and Mobile Application
 
-This repository contains the laboratory implementations for the **Basics of Web and Mobile Application** course at **FERIT (Faculty of Electrical Engineering, Computer Science and Information Technology Osijek)**.
+**Kotlin & Jetpack Compose Laboratory Portfolio — FERIT Osijek**
+
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Navigation Compose](https://img.shields.io/badge/Navigation-2.8.9-0F9D58?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/develop/ui/compose/navigation)
+[![Android Studio](https://img.shields.io/badge/Android%20Studio-API%2024%E2%80%9337-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)](https://developer.android.com/studio)
+[![FERIT Osijek](https://img.shields.io/badge/FERIT-Osijek-005A9C?style=for-the-badge)](https://www.ferit.unios.hr/)
+
+*Incremental lab exercises covering Kotlin OOP fundamentals, declarative Jetpack Compose layouts, reactive state management, multi-screen navigation, and state-driven animations.*
+
+[Overview](#-overview) · [Progression](#-curriculum-progression) · [Structure](#-repository-structure) · [Exercises](#-exercises) · [Tech Stack](#-tech-stack--environment) · [How to Run](#️-how-to-run)
+
+</div>
 
 ---
 
 ## 📌 Overview
 
-| # | Exercise | Core Concepts | Files |
-|---|----------|---------------|-------|
-| 01 | **Digital Library Management System** | Kotlin OOP, `data class`, `MutableList`, sorting & filtering | [`Main.kt`](./exercise-01/Main.kt) |
-| 02 | **Task List Screen (Static)** | Static Jetpack Compose UI, `Column`, `Row`, `Card`, `Checkbox`, `@Preview` | [`MainActivity.kt`](./exercise-02/MainActivity.kt) · [Preview](./exercise-02/preview.png) |
-| 03 | **Task List Screen Extension** | Compose State (`mutableStateOf`), `LazyColumn`, live search, custom theme colors | [`MainActivity.kt`](./exercise-03/MainActivity.kt) · [`Task.kt`](./exercise-03/Task.kt) · [Preview](./exercise-03/preview.png) |
-| 04 | **Task Details & Screen Navigation** | `NavHost`, `NavController`, route arguments (`details/{taskId}`), `popBackStack()` | [`MainActivity.kt`](./exercise-04/MainActivity.kt) · [`Navigation.kt`](./exercise-04/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-04/Task.kt) |
-| 05 | **Task List & Details Animations** | `Modifier.animateItem()`, `animateColorAsState()`, `tween()`, state-driven transitions | [`MainActivity.kt`](./exercise-05/MainActivity.kt) · [`Navigation.kt`](./exercise-05/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-05/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-05/Task.kt) · [Demo](./exercise-05/preview.gif) |
+This repository documents the laboratory assignments completed for the **Basics of Web and Mobile Application** course at **FERIT (Faculty of Electrical Engineering, Computer Science and Information Technology Osijek)**. Starting from pure Kotlin console programming, each exercise incrementally builds toward an interactive, multi-screen, animated Android application using **Jetpack Compose** and **Material 3**.
+
+| # | Exercise | Focus Area | Key APIs & Concepts | Files |
+| :-: | :--- | :--- | :--- | :--- |
+| **01** | [**Digital Library Management System**](#-exercise-01-digital-library-management-system) | Kotlin OOP & Collections | `data class`, `MutableList`, `sortedByDescending`, `filter` | [`Main.kt`](./exercise-01/Main.kt) |
+| **02** | [**Task List Screen (Static UI)**](#-exercise-02-task-list-screen-static-ui) | Declarative Layouts | `@Composable`, `Column`, `Row`, `Card`, `Checkbox`, `LinearProgressIndicator` | [`MainActivity.kt`](./exercise-02/MainActivity.kt) · [Preview](./exercise-02/preview.png) |
+| **03** | [**Task List Screen Extension**](#-exercise-03-task-list-screen-extension-dynamic--interactive) | State, Lists & Search | `mutableStateOf`, `remember`, `LazyColumn`, `OutlinedTextField`, custom colors | [`MainActivity.kt`](./exercise-03/MainActivity.kt) · [`Task.kt`](./exercise-03/Task.kt) · [Preview](./exercise-03/preview.png) |
+| **04** | [**Task Details & Screen Navigation**](#-exercise-04-task-details--screen-navigation) | Multi-Screen Routing | `NavHost`, `NavController`, route arguments (`details/{taskId}`), `rememberSaveable` | [`MainActivity.kt`](./exercise-04/MainActivity.kt) · [`Navigation.kt`](./exercise-04/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-04/Task.kt) |
+| **05** | [**Task List & Details Animations**](#-exercise-05-task-list--details--adding-simple-animations) | State-Driven Animations | `Modifier.animateItem()`, `animateColorAsState()`, `tween()` | [`MainActivity.kt`](./exercise-05/MainActivity.kt) · [`Navigation.kt`](./exercise-05/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-05/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-05/Task.kt) · [Demo](./exercise-05/preview.gif) |
+
+---
+
+## 🔄 Curriculum Progression
+
+```mermaid
+flowchart LR
+    E1["01 · Kotlin OOP<br/>(Book & LibraryManager)"] --> E2["02 · Static Compose UI<br/>(Cards, Progress & Layout)"]
+    E2 --> E3["03 · Interactive State<br/>(20 Tasks, Search & LazyColumn)"]
+    E3 --> E4["04 · Navigation Graph<br/>(List <-> TaskDetailsScreen)"]
+    E4 --> E5["05 · Compose Animations<br/>(animateItem & animateColorAsState)"]
+```
 
 ---
 
@@ -27,47 +50,56 @@ This repository contains the laboratory implementations for the **Basics of Web 
 basics_of_web_and_mobile_application/
 ├── README.md
 ├── exercise-01/
-│   └── Main.kt
+│   └── Main.kt                     # Pure Kotlin console application (Book & LibraryManager)
 ├── exercise-02/
-│   ├── MainActivity.kt
-│   └── preview.png
+│   ├── MainActivity.kt             # Static Task List UI + @Preview
+│   └── preview.png                 # Rendered Android Studio preview
 ├── exercise-03/
-│   ├── MainActivity.kt
-│   ├── Task.kt
-│   ├── tasklist.png
-│   └── preview.png
+│   ├── MainActivity.kt             # Interactive UI, live search, LazyColumn & custom colors
+│   ├── Task.kt                     # Task data class + 20 sample tasks
+│   ├── tasklist.png                # Header icon asset (drawable)
+│   └── preview.png                 # Search filtering & state toggle screenshot
 ├── exercise-04/
-│   ├── MainActivity.kt
-│   ├── Navigation.kt
-│   ├── TaskDetailsScreen.kt
-│   ├── Task.kt
-│   ├── tasklist.png
-│   ├── preview_list.png
-│   └── preview_details.png
+│   ├── MainActivity.kt             # AppNavigation host & click-to-navigate TaskItem
+│   ├── Navigation.kt               # NavHost, routes ('list' & 'details/{taskId}')
+│   ├── TaskDetailsScreen.kt        # Task details screen & bottom Back button
+│   ├── Task.kt                     # Shared Task model & dataset
+│   ├── tasklist.png                # Header icon asset (drawable)
+│   ├── preview_list.png            # Home screen screenshot
+│   └── preview_details.png         # Task details screen screenshot
 └── exercise-05/
-    ├── MainActivity.kt
-    ├── Navigation.kt
-    ├── TaskDetailsScreen.kt
-    ├── Task.kt
-    ├── tasklist.png
-    └── preview.gif
+    ├── MainActivity.kt             # animateItem() list transitions & animateColorAsState() cards
+    ├── Navigation.kt               # Preserved NavHost & route arguments
+    ├── TaskDetailsScreen.kt        # Preserved TaskDetailsScreen
+    ├── Task.kt                     # Shared Task model & dataset
+    ├── tasklist.png                # Header icon asset (drawable)
+    └── preview.gif                 # Live screen recording of animations & navigation
 ```
 
 ---
 
-## 📚 Exercise 01: Digital Library Management System
+## 🧩 Exercises
 
-A console-based Kotlin application implementing a digital book catalog using object-oriented programming principles ([`exercise-01/Main.kt`](./exercise-01/Main.kt)).
+### 📚 Exercise 01: Digital Library Management System
 
-* **`Book` (`data class`):** Encapsulates `title`, `author`, `publication_year`, `number_of_pages`, and `rating`.
-* **`LibraryManager` (`class`):** Manages an internal `book_collection` (`MutableList<Book>`) with the following operations:
-  * `add_book(book)` — Appends a new `Book` instance to the collection.
-  * `remove_book(title)` — Removes matching books from the collection by exact title.
-  * `sort_by_year()` — Returns a list of books sorted chronologically from newest to oldest.
-  * `sort_by_author(author_name)` — Filters and returns books matching the given author name.
-  * `display_collection()` — Prints all books in the collection in a structured table format.
+A console-based Kotlin application modeling a digital library catalog using object-oriented design and Kotlin collection transformations ([`exercise-01/Main.kt`](./exercise-01/Main.kt)).
 
-### 🖥️ Program Output
+#### Architecture & API
+
+* **`data class Book(title, author, publication_year, number_of_pages, rating)`**
+  Encapsulates publication metadata using Kotlin's built-in `data class` semantics (`toString`, `equals`, `copy`).
+* **`class LibraryManager`**
+  Maintains a private `book_collection` (`MutableList<Book>`) and exposes five catalog operations:
+
+| Method | Return Type | Behavior |
+| :--- | :--- | :--- |
+| `add_book(book : Book)` | `Unit` | Appends a `Book` instance to `book_collection`. |
+| `remove_book(title : String)` | `Unit` | Removes all entries matching the exact `title`. |
+| `sort_by_year()` | `List<Book>` | Returns a sorted copy ordered chronologically from newest to oldest (`sortedByDescending`). |
+| `sort_by_author(author_name : String)` | `List<Book>` | Filters and returns books matching `author_name`. |
+| `display_collection()` | `Unit` | Outputs every book in a pipe-delimited table format. |
+
+#### 🖥️ Program Output
 
 ```text
 library_manager.display_collection()
@@ -102,109 +134,126 @@ library_manager.display_collection()
 
 ---
 
-## 📱 Exercise 02: Task List Screen (Static UI)
+### 📱 Exercise 02: Task List Screen (Static UI)
 
-A static Android task list screen built with **Jetpack Compose** and **Material 3** ([`exercise-02/MainActivity.kt`](./exercise-02/MainActivity.kt)).
+Introduces **Jetpack Compose** and **Material 3** by decomposing a static task list screen into modular, reusable `@Composable` components ([`exercise-02/MainActivity.kt`](./exercise-02/MainActivity.kt)).
 
-* **`TaskSummaryHeader(title, remaining, progress)`:** Renders a summary `Card` showing the category title (`Today`), remaining task count (`2 tasks left`), and a continuous `LinearProgressIndicator`.
-* **`TaskItem(title, due_date, is_completed)`:** Displays an individual task card with a `Checkbox`, title, due date, and `TextDecoration.LineThrough` styling for completed items.
-* **`TaskListScreen()`:** Combines `TaskSummaryHeader` and static `TaskItem` cards inside a vertically spaced `Column`.
-* **`TaskListScreenPreview()`:** Android Studio `@Preview` composable for visual verification.
+#### Composable Architecture
 
-### 📸 Preview
+| Component | Parameters | Responsibility |
+| :--- | :--- | :--- |
+| `TaskSummaryHeader` | `title : String`, `remaining : Int`, `progress : Float` | Renders the top summary `Card` with category heading, remaining task label, and a continuous `LinearProgressIndicator` (`gapSize = 0.dp`, `drawStopIndicator = {}`). |
+| `TaskItem` | `title : String`, `due_date : String`, `is_completed : Boolean` | Renders a task `Card` containing a `Row` with `Checkbox`, title, due date, and `TextDecoration.LineThrough` styling for completed tasks. |
+| `TaskListScreen` | `—` | Top-level `Column` combining `TaskSummaryHeader` and 4 static `TaskItem` rows with `12.dp` vertical spacing. |
+| `TaskListScreenPreview` | `—` | `@Preview(showBackground = true)` entry point for visual inspection in Android Studio. |
 
-<img src="./exercise-02/preview.png" alt="Exercise 02 Task List Screen Preview" width="270" />
+#### 📸 Preview
+
+<img src="./exercise-02/preview.png" alt="Exercise 02 Static Task List Preview" width="260" />
 
 ---
 
-## 🚀 Exercise 03: Task List Screen Extension (Dynamic & Interactive)
+### 🚀 Exercise 03: Task List Screen Extension (Dynamic & Interactive)
 
-Extends the static Task List Screen with reactive **Compose State**, interactive item toggling, live search filtering, a `LazyColumn` list, header iconography, and custom card colors ([`exercise-03/MainActivity.kt`](./exercise-03/MainActivity.kt), [`exercise-03/Task.kt`](./exercise-03/Task.kt)).
+Upgrades the static screen into an interactive, state-driven application featuring 20 tasks, live search filtering, `LazyColumn` rendering, header iconography, and a custom card palette ([`exercise-03/MainActivity.kt`](./exercise-03/MainActivity.kt), [`exercise-03/Task.kt`](./exercise-03/Task.kt)).
 
-### 🏗️ UI State & Component Flow
+#### 🏗️ State & Recomposition Flow
 
 ```mermaid
 flowchart TD
-    DATA["Task.kt (create_tasks - 20 Tasks)"] --> SCREEN["TaskListScreen()"]
+    DATA["Task.kt · create_tasks() (20 Tasks)"] --> SCREEN["TaskListScreen()"]
     SCREEN --> HEADER["Header Row (tasklist.png + 'My Tasks')"]
-    SCREEN --> SUMMARY["TaskSummaryHeader (Live Remaining & Progress)"]
+    SCREEN --> SUMMARY["TaskSummaryHeader (Live remaining_count & progress)"]
     SCREEN --> SEARCH["OutlinedTextField (query state -> visible_tasks)"]
     SEARCH --> LIST["LazyColumn (key = it.id)"]
-    LIST --> ITEM["TaskItem(task) (Click / Checkbox toggles is_done)"]
+    LIST --> ITEM["TaskItem(task) (Card / Checkbox toggles is_done)"]
     ITEM -. Triggers Recomposition .-> SUMMARY
 ```
 
-### ✨ Key Features
+#### ✨ Key Implementations
 
-* **`Task` Data Model (`Task.kt`):**
-  * `data class Task` with `id`, `title`, `due_date`, and observable `is_done: MutableState<Boolean>`.
-  * `create_tasks()` instantiates 20 distinct tasks with varied titles and due dates.
-* **Interactive `TaskItem(task)`:**
-  * Tapping anywhere on a card or its `Checkbox` toggles `task.is_done.value`, immediately updating the checkbox, strikethrough text, remaining counter, and progress bar.
-* **Live Search & `LazyColumn`:**
-  * `OutlinedTextField` updates a `query` state variable on every keystroke and filters tasks case-insensitively by title.
-  * Filtered tasks are rendered inside a scrollable `LazyColumn` using stable item keys (`key = { it.id }`).
-* **Custom Color Palette:**
-  * `task_item_color` (`#EAF2FA`) applied to all `TaskItem` cards.
-  * `summary_header_color` (`#D0E4F7`) applied to the `TaskSummaryHeader` card.
+* **Observable Data Model (`Task.kt`):**
+  Defines `data class Task(id, title, due_date, is_done : MutableState<Boolean>)` and `create_tasks()` containing 20 distinct tasks.
+* **Interactive Completion Toggling (`TaskItem`):**
+  Tapping anywhere on a card or its `Checkbox` toggles `task.is_done.value`, triggering automatic recomposition of the item styling and top summary card.
+* **Live Search & Performant List (`TaskListScreen`):**
+  `OutlinedTextField` binds to `query` (`remember { mutableStateOf("") }`) and dynamically filters tasks via `task.title.contains(query.trim(), ignoreCase = true)` inside a `LazyColumn` keyed by `task.id`.
+* **Custom Color Styling:**
+  * `summary_header_color` (`#D0E4F7`) — Background for `TaskSummaryHeader`.
+  * `task_item_color` (`#EAF2FA`) — Background for all `TaskItem` cards.
 
-### 📸 Preview
+#### 📸 Preview
 
-<img src="./exercise-03/preview.png" alt="Exercise 03 Interactive Search & State Preview" width="270" />
+<img src="./exercise-03/preview.png" alt="Exercise 03 Interactive Search & State Preview" width="260" />
 
 ---
 
-## 🧭 Exercise 04: Task Details & Screen Navigation
+### 🧭 Exercise 04: Task Details & Screen Navigation
 
-Extends the application with multi-screen navigation using **Jetpack Compose Navigation** (`androidx.navigation:navigation-compose:2.8.9`), allowing users to open a dedicated details view for any task and navigate back ([`exercise-04/Navigation.kt`](./exercise-04/Navigation.kt), [`exercise-04/TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt), [`exercise-04/MainActivity.kt`](./exercise-04/MainActivity.kt)).
+Adds multi-screen navigation using **Jetpack Compose Navigation** (`androidx.navigation:navigation-compose:2.8.9`), keeping `NavController` encapsulated inside `AppNavigation()` and passing event lambdas (`on_task_click`, `on_back`) to screen composables ([`exercise-04/Navigation.kt`](./exercise-04/Navigation.kt), [`exercise-04/TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt), [`exercise-04/MainActivity.kt`](./exercise-04/MainActivity.kt)).
 
-### 🔀 Navigation Graph
+#### 🔀 Navigation Graph
 
 ```mermaid
 flowchart LR
-    APP["AppNavigation() (rememberNavController + shared tasks)"] --> LIST["Route: 'list' (TaskListScreen)"]
-    LIST -- "Click TaskItem card -> navigate('details/{taskId}')" --> DETAILS["Route: 'details/{taskId}' (TaskDetailsScreen)"]
-    DETAILS -- "Click 'Back' -> popBackStack()" --> LIST
+    APP["AppNavigation()<br/>rememberNavController() + shared tasks"] --> LIST["Route: 'list'<br/>TaskListScreen(tasks, on_task_click)"]
+    LIST -- "Card click -> navigate('details/{taskId}')<br/>(launchSingleTop = true)" --> DETAILS["Route: 'details/{taskId}'<br/>TaskDetailsScreen(task, on_back)"]
+    DETAILS -- "Back button -> popBackStack()" --> LIST
 ```
 
-### ✨ Key Features
+#### ✨ Key Implementations
 
-* **`TaskDetailsScreen(task, on_back)` (`TaskDetailsScreen.kt`):**
-  * Displays the `"Task Details"` heading, task title, due date, completion status (`Status: Done` / `Status: Not done`), and `Task ID: {id}`.
-  * Anchors a full-width `"Back"` button at the bottom of the screen via `Modifier.weight(1f)`.
-* **`AppNavigation()` (`Navigation.kt`):**
-  * Instantiates `nav_controller = rememberNavController()` and hoists the shared `tasks` list (`create_tasks()`).
-  * Configures a `NavHost` with `"list"` as `startDestination` and `"details/{taskId}"` for task details, resolving the selected `Task` by ID and supporting single-top navigation (`launchSingleTop = true`).
-* **Updated `TaskItem(task, on_click)` (`MainActivity.kt`):**
-  * Tapping a task card invokes `on_click` to open its details screen, while the `Checkbox` continues to toggle `task.is_done.value` directly.
-  * Preserves the search query across navigation using `rememberSaveable`.
+* **`Navigation.kt` (`AppNavigation`):**
+  * Hoists the shared `tasks` state (`remember { create_tasks() }`) so completion changes persist across both screens.
+  * Configures `NavHost` with `"list"` as `startDestination` and `"details/{taskId}"` to resolve the selected `Task` by ID safely (`toIntOrNull()` / `firstOrNull`).
+* **`TaskDetailsScreen.kt` (`TaskDetailsScreen`):**
+  * Displays `"Task Details"`, task title, due date, dynamic completion status (`Status: Done` / `Status: Not done`), `Task ID: {id}`, and a full-width `"Back"` button anchored to the bottom via `Modifier.weight(1f)`.
+* **Separation of Card Click & Checkbox (`MainActivity.kt`):**
+  * Tapping a `TaskItem` card navigates to `TaskDetailsScreen`; tapping its `Checkbox` toggles `task.is_done.value` directly on the list.
+  * Search text uses `rememberSaveable` so the active filter survives navigation transitions.
 
-### 📸 Previews
+#### 📸 Previews
 
-<p>
-  <img src="./exercise-04/preview_list.png" alt="Exercise 04 Task List Screen" width="260" />
-  <img src="./exercise-04/preview_details.png" alt="Exercise 04 Task Details Screen" width="260" />
-</p>
+<table>
+  <tr>
+    <td align="center"><b>Task List Screen</b></td>
+    <td align="center"><b>Task Details Screen</b></td>
+  </tr>
+  <tr>
+    <td><img src="./exercise-04/preview_list.png" alt="Exercise 04 Task List Screen" width="250" /></td>
+    <td><img src="./exercise-04/preview_details.png" alt="Exercise 04 Task Details Screen" width="250" /></td>
+  </tr>
+</table>
 
 ---
 
-## ✨ Exercise 05: Task List & Details — Adding Simple Animations
+### ✨ Exercise 05: Task List & Details — Adding Simple Animations
 
-Extends the multi-screen Task List application with smooth, state-driven **Jetpack Compose Animations**, while keeping search filtering, task completion, and screen navigation intact ([`exercise-05/MainActivity.kt`](./exercise-05/MainActivity.kt)).
+Enhances the multi-screen task manager with two state-driven **Jetpack Compose Animations** while keeping all search, state, and navigation behavior intact ([`exercise-05/MainActivity.kt`](./exercise-05/MainActivity.kt)).
 
-### 🎬 Animated Features
+#### 🎬 Animation Breakdown
 
-* **Filtered List Transitions (`Modifier.animateItem()` in `TaskListScreen`):**
-  * Each `TaskItem` inside `LazyColumn` uses `Modifier.animateItem()` paired with a stable key (`key = { it.id }`).
-  * Typing or clearing the search query smoothly fades removed items out, fades returning items in, and slides remaining cards to their updated positions.
-* **Completion Color Transition (`animateColorAsState()` in `TaskItem`):**
-  * Animates each card's background color over `400 ms` (`tween(durationMillis = 400)`) based on `task.is_done.value`:
-    * Incomplete task: `task_item_color` (`#D8EBFA`)
-    * Completed task: `task_item_completed_color` (`#E8ECEF`)
+| Feature | Target | Compose API | Behavior |
+| :--- | :--- | :--- | :--- |
+| **List Filtering Transitions** | `LazyColumn` in `TaskListScreen` | `Modifier.animateItem()` with `key = { it.id }` | Cards removed by search smoothly fade out, returning items fade in, and remaining items slide into their updated positions. |
+| **Completion Color Transition** | `TaskItem` card background | `animateColorAsState` + `tween(durationMillis = 400)` | Smoothly interpolates card background between `task_item_color` (`#D8EBFA`, incomplete) and `task_item_completed_color` (`#E8ECEF`, completed). |
 
-### 🎞️ Demo
+#### 🎞️ Demo
 
-<img src="./exercise-05/preview.gif" alt="Exercise 05 Animations Demo" width="270" />
+<img src="./exercise-05/preview.gif" alt="Exercise 05 Animations & Navigation Demo" width="270" />
+
+---
+
+## 🛠️ Tech Stack & Environment
+
+| Component | Version / Configuration |
+| :--- | :--- |
+| **Language** | Kotlin `2.2.10` |
+| **Android Gradle Plugin** | `9.5.3` |
+| **Compose BOM** | `2026.02.01` (Material 3, Foundation, Animation, UI Tooling) |
+| **Navigation** | `androidx.navigation:navigation-compose:2.8.9` |
+| **SDK Targets** | `minSdk = 24` · `compileSdk = 37` · `targetSdk = 37` |
+| **JVM Target** | Java `11` |
 
 ---
 
@@ -217,7 +266,8 @@ Extends the multi-screen Task List application with smooth, state-driven **Jetpa
    ```
 
 2. **Exercise 01 (Kotlin Console):**
-   * Open [`exercise-01/Main.kt`](./exercise-01/Main.kt) in [Kotlin Playground](https://play.kotlinlang.org/) or Android Studio / IntelliJ IDEA and execute `main()`.
+   * Open [`exercise-01/Main.kt`](./exercise-01/Main.kt) in [Kotlin Playground](https://play.kotlinlang.org/), IntelliJ IDEA, or Android Studio and run `main()`.
 
 3. **Exercises 02–05 (Android / Jetpack Compose):**
-   * Open the corresponding project in **Android Studio**, allow Gradle sync to complete, and inspect the `@Preview` composables in **Split / Design** mode or launch on an Android emulator/device.
+   * Open the corresponding exercise project in **Android Studio** and allow **Gradle Sync** to finish.
+   * Use **Split / Design** view to inspect `@Preview` composables (Exercises 02–04), or press **Run (`▶`)** on an Android emulator/device to test live search, navigation, and animations (Exercises 03–05).
