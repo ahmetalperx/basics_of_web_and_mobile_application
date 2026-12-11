@@ -17,6 +17,7 @@ This repository contains the laboratory implementations for the **Basics of Web 
 | 02 | **Task List Screen (Static)** | Static Jetpack Compose UI, `Column`, `Row`, `Card`, `Checkbox`, `@Preview` | [`MainActivity.kt`](./exercise-02/MainActivity.kt) · [Preview](./exercise-02/preview.png) |
 | 03 | **Task List Screen Extension** | Compose State (`mutableStateOf`), `LazyColumn`, live search, custom theme colors | [`MainActivity.kt`](./exercise-03/MainActivity.kt) · [`Task.kt`](./exercise-03/Task.kt) · [Preview](./exercise-03/preview.png) |
 | 04 | **Task Details & Screen Navigation** | `NavHost`, `NavController`, route arguments (`details/{taskId}`), `popBackStack()` | [`MainActivity.kt`](./exercise-04/MainActivity.kt) · [`Navigation.kt`](./exercise-04/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-04/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-04/Task.kt) |
+| 05 | **Task List & Details Animations** | `Modifier.animateItem()`, `animateColorAsState()`, `tween()`, state-driven transitions | [`MainActivity.kt`](./exercise-05/MainActivity.kt) · [`Navigation.kt`](./exercise-05/Navigation.kt) · [`TaskDetailsScreen.kt`](./exercise-05/TaskDetailsScreen.kt) · [`Task.kt`](./exercise-05/Task.kt) · [Demo](./exercise-05/preview.gif) |
 
 ---
 
@@ -35,14 +36,21 @@ basics_of_web_and_mobile_application/
 │   ├── Task.kt
 │   ├── tasklist.png
 │   └── preview.png
-└── exercise-04/
+├── exercise-04/
+│   ├── MainActivity.kt
+│   ├── Navigation.kt
+│   ├── TaskDetailsScreen.kt
+│   ├── Task.kt
+│   ├── tasklist.png
+│   ├── preview_list.png
+│   └── preview_details.png
+└── exercise-05/
     ├── MainActivity.kt
     ├── Navigation.kt
     ├── TaskDetailsScreen.kt
     ├── Task.kt
     ├── tasklist.png
-    ├── preview_list.png
-    └── preview_details.png
+    └── preview.gif
 ```
 
 ---
@@ -180,6 +188,26 @@ flowchart LR
 
 ---
 
+## ✨ Exercise 05: Task List & Details — Adding Simple Animations
+
+Extends the multi-screen Task List application with smooth, state-driven **Jetpack Compose Animations**, while keeping search filtering, task completion, and screen navigation intact ([`exercise-05/MainActivity.kt`](./exercise-05/MainActivity.kt)).
+
+### 🎬 Animated Features
+
+* **Filtered List Transitions (`Modifier.animateItem()` in `TaskListScreen`):**
+  * Each `TaskItem` inside `LazyColumn` uses `Modifier.animateItem()` paired with a stable key (`key = { it.id }`).
+  * Typing or clearing the search query smoothly fades removed items out, fades returning items in, and slides remaining cards to their updated positions.
+* **Completion Color Transition (`animateColorAsState()` in `TaskItem`):**
+  * Animates each card's background color over `400 ms` (`tween(durationMillis = 400)`) based on `task.is_done.value`:
+    * Incomplete task: `task_item_color` (`#D8EBFA`)
+    * Completed task: `task_item_completed_color` (`#E8ECEF`)
+
+### 🎞️ Demo
+
+<img src="./exercise-05/preview.gif" alt="Exercise 05 Animations Demo" width="270" />
+
+---
+
 ## ⚙️ How to Run
 
 1. **Clone the repository:**
@@ -191,5 +219,5 @@ flowchart LR
 2. **Exercise 01 (Kotlin Console):**
    * Open [`exercise-01/Main.kt`](./exercise-01/Main.kt) in [Kotlin Playground](https://play.kotlinlang.org/) or Android Studio / IntelliJ IDEA and execute `main()`.
 
-3. **Exercises 02, 03 & 04 (Android / Jetpack Compose):**
+3. **Exercises 02–05 (Android / Jetpack Compose):**
    * Open the corresponding project in **Android Studio**, allow Gradle sync to complete, and inspect the `@Preview` composables in **Split / Design** mode or launch on an Android emulator/device.
