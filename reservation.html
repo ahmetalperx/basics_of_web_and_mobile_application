@@ -1,0 +1,453 @@
+<!------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+
+<!------------------------------------------------------------------------------------------------->
+
+<html lang="en" class="[color-scheme:dark] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#080706] [&::-webkit-scrollbar-thumb]:bg-[#2b2722] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[#080706] [&::-webkit-scrollbar-thumb:hover]:bg-[#d27024] overflow-x-clip">
+
+<!------------------------------------------------------------------------------------------------->
+
+<head>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta charset="UTF-8">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <title>REUNION</title>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="js/nav.js" defer></script>
+
+    <script src="js/reservation.js" defer></script>
+
+    <script src="js/scroll-top.js" defer></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</head>
+
+<!------------------------------------------------------------------------------------------------->
+
+<body class="[--background-color:#080706] [--border-color:#d27024] [--primary-hover-color:#bc5f1b] [--text-color:#f4efe6] [--secondary-text-color:#d1cac0] [--muted-text-color:#9c9488] [--subtle-border-color:#2b2722] [--secondary-bg-color:#100e0c] [--secondary-hover-bg-color:#0b0908] [--secondary-border-color:#6e6557] [--hover-bg-color:#e5dfd5] [--frame-bg-color:#1f1608] [--frame-border-color:#8f5116] [--spotlight-color:rgba(218,118,44,0.18)] [--backdrop-color:rgba(8,7,6,0.92)] bg-[var(--background-color)] font-['Inter',sans-serif] leading-[1.5] min-h-dvh flex flex-col overflow-x-clip select-none">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <svg aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 size-full opacity-[0.075]">
+
+        <filter id="wall-grain">
+
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+
+        </filter>
+
+        <rect width="100%" height="100%" filter="url(#wall-grain)"></rect>
+
+    </svg>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <header class="w-full max-w-7xl mx-auto px-5 sm:px-8 2xl:px-0 py-6 sm:py-8 flex flex-col sm:flex-row items-center sm:justify-between gap-4">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <a href="index.html" target="_self" rel="noopener noreferrer" class="shrink-0 flex items-center gap-3">
+
+            <img src="images/logo.png" alt="REUNION exhibition emblem" class="size-8 sm:size-9">
+
+            <span class="text-[var(--text-color)] text-xl sm:text-2xl font-['Cormorant_Garamond'] font-medium tracking-[0.22em] uppercase">REUNION</span>
+
+        </a>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <nav id="nav" class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2 sm:gap-8 text-sm sm:text-base">
+
+            <a href="index.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the exhibition</a>
+
+            <a href="collection.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the collection</a>
+        
+            <a href="reservation.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the reservation</a>
+
+        </nav>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </header>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <main class="w-full max-w-7xl mx-auto px-5 sm:px-8 2xl:px-0 py-6 sm:py-10 mb-12 flex-1">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <section class="flex flex-col items-center text-center gap-3 mb-10 sm:mb-14">
+
+            <p class="text-[var(--border-color)] text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-balance">// TIMED ENTRY &amp; VISITOR INFORMATION</p>
+
+            <h1 class="text-[var(--text-color)] text-4xl sm:text-5xl font-['Cormorant_Garamond'] font-medium tracking-tight text-balance">Reserve Your Exhibition Pass</h1>
+
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
+
+            <!------------------------------------------------------------------------------------------------->
+
+            <section class="lg:col-span-7 xl:col-span-6 min-w-0 h-full p-5 sm:p-6 xl:p-8 border border-[var(--subtle-border-color)] rounded-sm flex flex-col justify-between gap-6">
+
+                <div class="flex flex-col gap-6">
+
+                    <div class="flex flex-col gap-2">
+
+                        <h2 class="text-[var(--text-color)] text-2xl sm:text-3xl font-['Cormorant_Garamond'] font-medium">Hours &amp; Admission</h2>
+
+                        <p class="text-[var(--muted-text-color)] text-sm leading-relaxed text-pretty">Humanity&rsquo;s most celebrated original masterworks share one climate-locked vault for a singular gathering. Strict capacity limits and museum-grade security apply to every session.</p>
+
+                    </div>
+
+                    <div tabindex="0" role="region" aria-label="Exhibition hours and admission pricing" class="overflow-x-auto border border-[var(--subtle-border-color)] rounded-sm">
+
+                        <table class="w-full text-left border-collapse text-xs xl:text-sm tabular-nums">
+
+                            <caption class="sr-only">Exhibition Hours and Admission Pricing</caption>
+
+                            <thead>
+
+                                <tr class="border-b border-[var(--subtle-border-color)] text-[var(--muted-text-color)] text-[11px] xl:text-xs tracking-[0.12em] xl:tracking-[0.15em] uppercase">
+
+                                    <th scope="col" class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Pass Tier</th>
+
+                                    <th scope="col" class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Schedule</th>
+
+                                    <th scope="col" class="py-3.5 px-2.5 xl:px-3.5 font-medium text-right whitespace-nowrap">Fee</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody class="divide-y divide-[var(--subtle-border-color)] text-[var(--text-color)]">
+
+                                <tr>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Weekday Pass</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-[var(--muted-text-color)] whitespace-nowrap">Tuesday &ndash; Friday, 10:00 &ndash; 18:00</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-right font-semibold whitespace-nowrap">&euro;75</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Weekend Pass</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-[var(--muted-text-color)] whitespace-nowrap">Saturday &ndash; Sunday, 10:00 &ndash; 20:00</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-right font-semibold whitespace-nowrap">&euro;95</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Student Pass</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-[var(--muted-text-color)] whitespace-nowrap">Tuesday &ndash; Friday (Valid ID)</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-right font-semibold whitespace-nowrap">&euro;45</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Private Vault</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-[var(--muted-text-color)] whitespace-nowrap">Friday &ndash; Saturday, 20:30 &ndash; 22:00</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-right font-semibold whitespace-nowrap">&euro;290</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 font-medium whitespace-nowrap">Monograph</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-[var(--muted-text-color)] whitespace-nowrap">Hardcover Collector Catalogue</td>
+
+                                    <td class="py-3.5 px-2.5 xl:px-3.5 text-right font-semibold whitespace-nowrap">+&euro;45</td>
+
+                                </tr>
+
+                            </tbody>
+
+                            <tfoot>
+
+                                <tr class="border-t border-[var(--subtle-border-color)] text-[11px] xl:text-xs text-[var(--muted-text-color)]">
+
+                                    <td colspan="2" class="py-3 px-2.5 xl:px-3.5 whitespace-nowrap">Mondays closed for vault conservation</td>
+
+                                    <td class="py-3 px-2.5 xl:px-3.5 text-right text-[var(--border-color)] font-medium whitespace-nowrap">Audio Guide Included</td>
+
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div class="p-3.5 xl:p-4 border border-[var(--subtle-border-color)] rounded-sm flex items-center gap-3">
+
+                        <i class="fa-solid fa-location-dot text-[var(--border-color)] shrink-0"></i>
+
+                        <div class="flex flex-col gap-0.5 min-w-0">
+
+                            <div class="text-[var(--text-color)] text-sm font-medium">Grand Pavilion</div>
+
+                            <div class="text-[var(--muted-text-color)] text-xs">Hall A &middot; Climate Wing</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-3.5 xl:p-4 border border-[var(--subtle-border-color)] rounded-sm flex items-center gap-3">
+
+                        <i class="fa-regular fa-clock text-[var(--border-color)] shrink-0"></i>
+
+                        <div class="flex flex-col gap-0.5 min-w-0">
+
+                            <div class="text-[var(--text-color)] text-sm font-medium">Timed Entry</div>
+
+                            <div class="text-[var(--muted-text-color)] text-xs">15-minute gate slot</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-3.5 xl:p-4 border border-[var(--subtle-border-color)] rounded-sm flex items-center gap-3">
+
+                        <i class="fa-solid fa-shield-halved text-[var(--border-color)] shrink-0"></i>
+
+                        <div class="flex flex-col gap-0.5 min-w-0">
+
+                            <div class="text-[var(--text-color)] text-sm font-medium">Vault Security</div>
+
+                            <div class="text-[var(--muted-text-color)] text-xs">Bag scan &middot; Zero flash</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="p-3.5 xl:p-4 border border-[var(--subtle-border-color)] rounded-sm flex items-center gap-3">
+
+                        <i class="fa-solid fa-wheelchair text-[var(--border-color)] shrink-0"></i>
+
+                        <div class="flex flex-col gap-0.5 min-w-0">
+
+                            <div class="text-[var(--text-color)] text-sm font-medium">Guest Access</div>
+
+                            <div class="text-[var(--muted-text-color)] text-xs">Step-free · Guarded lot</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!------------------------------------------------------------------------------------------------->
+
+            <section class="lg:col-span-5 xl:col-span-6 min-w-0 h-full p-5 sm:p-6 xl:p-8 border border-[var(--subtle-border-color)] rounded-sm flex flex-col gap-6">
+
+                <div class="flex flex-col gap-2">
+
+                    <h2 class="text-[var(--text-color)] text-2xl sm:text-3xl font-['Cormorant_Garamond'] font-medium">Book Timed Entry</h2>
+
+                    <p class="text-[var(--muted-text-color)] text-sm leading-relaxed">All passes are non-transferable, issued by legal name, and verified with photo ID upon arrival.</p>
+
+                </div>
+
+                <form id="reservation-form" novalidate class="flex-1 flex flex-col justify-between gap-4">
+
+                    <div class="flex flex-col gap-4">
+
+                        <div class="flex flex-col gap-1.5">
+
+                            <label for="full-name" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Legal Full Name (ID Match)</label>
+
+                            <input id="full-name" name="full-name" type="text" required placeholder="e.g. John Doe" class="w-full px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-sm text-[var(--text-color)] placeholder:text-[var(--muted-text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300 select-text">
+
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+
+                            <label for="email" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Email Address</label>
+
+                            <input id="email" name="email" type="email" required placeholder="john.doe@example.com" class="w-full px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-sm text-[var(--text-color)] placeholder:text-[var(--muted-text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300 select-text">
+
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <div class="flex flex-col gap-1.5">
+
+                                <label for="visit-date" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Visit Date</label>
+
+                                <input id="visit-date" name="visit-date" type="date" required class="w-full px-2.5 xl:px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-xs xl:text-sm text-[var(--text-color)] [color-scheme:dark] cursor-pointer focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300">
+
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+
+                                <label for="time-slot" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Entry Window</label>
+
+                                <select id="time-slot" name="time-slot" required class="w-full px-2.5 xl:px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-xs xl:text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300">
+
+                                    <option value="">Select time slot</option>
+
+                                    <option value="10:00 - 10:15">10:00 &ndash; 10:15 (Opening Vault)</option>
+
+                                    <option value="12:00 - 12:15">12:00 &ndash; 12:15 (Midday Entry)</option>
+
+                                    <option value="14:30 - 14:45">14:30 &ndash; 14:45 (Afternoon Entry)</option>
+
+                                    <option value="16:30 - 16:45">16:30 &ndash; 16:45 (Late Afternoon)</option>
+
+                                    <option value="20:30 - 20:45">20:30 &ndash; 20:45 (Friday &ndash; Saturday Night)</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <div class="flex flex-col gap-1.5">
+
+                                <label for="ticket-tier" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Pass Tier</label>
+
+                                <select id="ticket-tier" name="ticket-tier" class="w-full px-2.5 xl:px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-xs xl:text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300">
+
+                                    <option value="Weekday Pass" data-price="75">Weekday &middot; &euro;75</option>
+
+                                    <option value="Weekend Pass" data-price="95">Weekend &middot; &euro;95</option>
+
+                                    <option value="Student Pass" data-price="45">Student &middot; &euro;45</option>
+
+                                    <option value="Private Vault" data-price="290">Private Vault &middot; &euro;290</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+
+                                <label for="guests" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)] whitespace-nowrap">Passes (1&ndash;4)</label>
+
+                                <input id="guests" name="guests" type="number" min="1" max="4" value="1" required class="w-full px-2.5 xl:px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-xs xl:text-sm text-[var(--text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300 select-text">
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 py-1">
+
+                            <label for="monograph" class="min-h-11 inline-flex items-center gap-2.5 cursor-pointer text-xs xl:text-sm text-[var(--secondary-text-color)]">
+
+                                <input id="monograph" name="monograph" type="checkbox" class="size-4 accent-[var(--border-color)] cursor-pointer">
+
+                                <span>Reserve Hardcover Monograph (+&euro;45)</span>
+
+                            </label>
+
+                            <div class="text-xs xl:text-sm text-[var(--muted-text-color)] whitespace-nowrap">Total: <span id="estimated-total" class="text-[var(--text-color)] font-semibold tabular-nums">&euro;75</span></div>
+
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+
+                            <label for="notes" class="text-xs tracking-[0.15em] uppercase text-[var(--secondary-text-color)]">Special Notes (Optional)</label>
+
+                            <textarea id="notes" name="notes" rows="3" placeholder="Accessibility assistance, private security escort, or special inquiries..." class="w-full px-4 py-2.5 bg-[var(--background-color)] border border-[var(--subtle-border-color)] rounded-sm text-sm text-[var(--text-color)] placeholder:text-[var(--muted-text-color)] focus:outline-none focus:border-[var(--border-color)] transition-colors duration-300 select-text"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="w-full px-7 py-3.5 bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--background-color)] text-sm sm:text-base font-semibold tracking-[0.02em] rounded-sm cursor-pointer hover:bg-[var(--primary-hover-color)] hover:border-[var(--primary-hover-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-color)] active:scale-[0.98] transition-all duration-300">confirm reservation</button>
+
+                </form>
+
+            </section>
+
+            <!------------------------------------------------------------------------------------------------->
+
+            <div id="form-feedback" role="status" aria-live="polite" class="hidden lg:col-span-12"></div>
+
+            <!------------------------------------------------------------------------------------------------->
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </main>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <button id="scroll-top" aria-label="Scroll to top" class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 size-11 sm:size-12 rounded-full bg-[var(--backdrop-color)] backdrop-blur-md text-[var(--secondary-text-color)] flex items-center justify-center cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:text-[var(--text-color)] hover:shadow-[0_8px_24px_var(--spotlight-color)] group opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
+
+        <svg class="absolute inset-0 size-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+
+            <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1" class="text-[var(--subtle-border-color)]"></circle>
+
+            <circle id="scroll-progress" cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" class="text-[var(--border-color)] transition-[stroke-dashoffset] duration-150 ease-out"></circle>
+
+        </svg>
+
+        <i class="fa-solid fa-arrow-up relative z-10 text-xs transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+
+    </button>
+
+    <!------------------------------------------------------------------------------------------------->
+    
+</body>
+
+<!------------------------------------------------------------------------------------------------->
+
+</html>
+
+<!------------------------------------------------------------------------------------------------->

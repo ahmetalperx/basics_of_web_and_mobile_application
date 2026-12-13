@@ -1,0 +1,187 @@
+<!------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+
+<!------------------------------------------------------------------------------------------------->
+
+<html lang="en" class="[color-scheme:dark] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#080706] [&::-webkit-scrollbar-thumb]:bg-[#2b2722] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[#080706] [&::-webkit-scrollbar-thumb:hover]:bg-[#d27024] overflow-x-clip">
+
+<!------------------------------------------------------------------------------------------------->
+
+<head>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta charset="UTF-8">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <title>REUNION</title>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="js/nav.js" defer></script>
+
+    <script src="js/works.js" defer></script>
+
+    <script src="js/collection.js" defer></script>
+
+    <script src="js/lightbox.js" defer></script>
+
+    <script src="js/scroll-top.js" defer></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</head>
+
+<!------------------------------------------------------------------------------------------------->
+
+<body class="[--background-color:#080706] [--border-color:#d27024] [--primary-hover-color:#bc5f1b] [--text-color:#f4efe6] [--secondary-text-color:#d1cac0] [--muted-text-color:#9c9488] [--subtle-border-color:#2b2722] [--secondary-bg-color:#100e0c] [--secondary-hover-bg-color:#0b0908] [--secondary-border-color:#6e6557] [--hover-bg-color:#e5dfd5] [--frame-bg-color:#1f1608] [--frame-border-color:#8f5116] [--spotlight-color:rgba(218,118,44,0.18)] [--backdrop-color:rgba(8,7,6,0.92)] bg-[var(--background-color)] font-['Inter',sans-serif] leading-[1.5] min-h-dvh flex flex-col overflow-x-clip select-none">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <svg aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 size-full opacity-[0.075]">
+
+        <filter id="wall-grain">
+
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+
+        </filter>
+
+        <rect width="100%" height="100%" filter="url(#wall-grain)"></rect>
+
+    </svg>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <header class="w-full max-w-7xl mx-auto px-5 sm:px-8 2xl:px-0 py-6 sm:py-8 flex flex-col sm:flex-row items-center sm:justify-between gap-4">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <a href="index.html" target="_self" rel="noopener noreferrer" class="shrink-0 flex items-center gap-3">
+
+            <img src="images/logo.png" alt="REUNION exhibition emblem" class="size-8 sm:size-9">
+
+            <span class="text-[var(--text-color)] text-xl sm:text-2xl font-['Cormorant_Garamond'] font-medium tracking-[0.22em] uppercase">REUNION</span>
+
+        </a>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <nav id="nav" class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2 sm:gap-8 text-sm sm:text-base">
+
+            <a href="index.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the exhibition</a>
+
+            <a href="collection.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the collection</a>
+        
+            <a href="reservation.html" target="_self" rel="noopener noreferrer" class="py-1.5 sm:py-1 border-b-2 border-transparent text-[var(--secondary-text-color)] font-semibold hover:text-[var(--text-color)] transition-colors duration-300">the reservation</a>
+
+        </nav>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </header>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <main class="w-full max-w-7xl mx-auto px-5 sm:px-8 2xl:px-0 py-6 sm:py-8 mb-12 flex-1">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <section class="flex flex-col items-center text-center gap-3 mb-10 sm:mb-14">
+
+            <p class="text-[var(--border-color)] text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-balance">// CURATED ARCHIVE &middot; HISTORIC REUNION</p>
+
+            <h1 class="text-[var(--text-color)] text-4xl sm:text-5xl font-['Cormorant_Garamond'] font-medium tracking-tight text-balance">The Reunited Masterpieces</h1>
+
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-10 sm:gap-y-14"></div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </main>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title" class="fixed inset-0 m-auto size-full max-w-none max-h-none bg-transparent p-4 sm:p-8 outline-none focus:outline-none open:flex items-center justify-center [&]:overscroll-contain [&::backdrop]:bg-[var(--backdrop-color)] [&::backdrop]:backdrop-blur-sm [&::backdrop]:overflow-hidden [&::backdrop]:overscroll-contain opacity-0 open:opacity-100 starting:open:opacity-0 transition-opacity duration-300">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div id="lightbox-content" class="relative flex flex-col items-center gap-4 sm:gap-5">
+
+            <div class="pointer-events-none absolute -inset-6 sm:-inset-12 rounded-full bg-[var(--spotlight-color)] blur-3xl"></div>
+
+            <div id="lightbox-frame" class="relative z-10 inline-flex items-center justify-center overflow-hidden bg-[var(--frame-bg-color)] border-[10px] sm:border-[16px] border-solid border-[var(--frame-border-color)] [border-image-source:url(images/frame.svg)] [border-image-slice:32] [border-image-repeat:stretch] [border-image-width:10px] sm:[border-image-width:16px] shadow-[0_0_0_1px_rgba(0,0,0,0.95),0_4px_8px_rgba(0,0,0,0.95),0_22px_40px_-8px_rgba(0,0,0,0.95),0_40px_68px_-10px_rgba(0,0,0,0.9),0_-1px_2px_rgba(255,220,160,0.16)] rounded-[1px]">
+
+                <img id="lightbox-img" src="images/image_01.jpg" alt="Selected artwork" class="relative z-10 max-w-[calc(92vw-20px)] sm:max-w-[calc(85vw-32px)] max-h-[calc(70dvh-20px)] sm:max-h-[calc(75dvh-32px)] w-auto h-auto object-contain block">
+
+                <div class="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(175deg,rgba(255,244,225,0.08)_0%,transparent_38%,rgba(0,0,0,0.22)_100%)] shadow-[inset_0_5px_12px_rgba(0,0,0,0.84),inset_0_0_20px_rgba(0,0,0,0.58)]"></div>
+
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center gap-1 text-center">
+
+                <div id="lightbox-title" class="text-[var(--text-color)] text-2xl sm:text-3xl font-['Cormorant_Garamond'] font-medium text-balance"></div>
+
+                <div id="lightbox-artist" class="text-[var(--muted-text-color)] text-[11px] sm:text-xs tracking-[0.2em] uppercase"></div>
+
+            </div>
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </dialog>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <button id="scroll-top" aria-label="Scroll to top" class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 size-11 sm:size-12 rounded-full bg-[var(--backdrop-color)] backdrop-blur-md text-[var(--secondary-text-color)] flex items-center justify-center cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:text-[var(--text-color)] hover:shadow-[0_8px_24px_var(--spotlight-color)] group opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
+
+        <svg class="absolute inset-0 size-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+
+            <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1" class="text-[var(--subtle-border-color)]"></circle>
+
+            <circle id="scroll-progress" cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" class="text-[var(--border-color)] transition-[stroke-dashoffset] duration-150 ease-out"></circle>
+
+        </svg>
+
+        <i class="fa-solid fa-arrow-up relative z-10 text-xs transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+
+    </button>
+
+    <!------------------------------------------------------------------------------------------------->
+    
+</body>
+
+<!------------------------------------------------------------------------------------------------->
+
+</html>
+
+<!------------------------------------------------------------------------------------------------->
