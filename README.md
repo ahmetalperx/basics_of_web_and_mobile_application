@@ -45,40 +45,183 @@ This repository documents the projects and laboratory assignments completed for 
 
 ## 🖼️ Part 1 — Web Development: REUNION Exhibition
 
-**REUNION** is a responsive three-page front-end web application created for the web module of the course. Built without any custom `<style>` blocks (relying on **Tailwind CSS v4** utility/arbitrary classes with root CSS custom properties on `<body>`), all assets use strict relative paths so the site runs directly on **GitHub Pages**.
+**REUNION** is a responsive three-page front-end web application created for the web module of the course (*"Legendary originals. Reunited under one roof."*). Built with **zero `<style>` blocks** and **zero external `.css` files**, all styling relies on **Tailwind CSS v4** utility/arbitrary classes paired with 15 root CSS Custom Properties on `<body>`. All local links and assets use strict relative paths so the site runs directly on **GitHub Pages**.
 
-### 📄 Pages & Key Features
+### 📄 Pages & Core Capabilities
 
-| Page | File | Layout & Core Components | Scripts Loaded |
+| Page | File | Layout & Core Components | Scripts Loaded (`defer`) |
 | :--- | :--- | :--- | :--- |
-| **Home / Vitrine** | [`index.html`](./index.html) | 12-column hero Grid, spotlight canvas, adaptive SVG gold frame matching artwork ratio, blur crossfade | `nav.js`, `works.js`, `hero.js`, `scroll-top.js` |
-| **Gallery** | [`collection.html`](./collection.html) | 99 fame-ordered paintings rendered dynamically into a 1 / 2 / 3-column CSS Grid (`h-64` symmetry), native `<dialog>` lightbox | `nav.js`, `works.js`, `collection.js`, `lightbox.js`, `scroll-top.js` |
-| **Timed Entry** | [`reservation.html`](./reservation.html) | Equal-height 2-panel Grid, semantic admission `<table>` (`caption`, `thead`, `tbody`, `tfoot`), 4 info cards, validated booking form & full-width pass card | `nav.js`, `reservation.js`, `scroll-top.js` |
+| **Home / Vitrine** | [`index.html`](./index.html) | 12-column hero Grid (`7 / 5`), spotlight canvas, adaptive 9-slice SVG gold frame matching artwork ratio, synchronized blur crossfade | `nav.js`, `works.js`, `hero.js`, `scroll-top.js` |
+| **Gallery** | [`collection.html`](./collection.html) | 99 fame-ordered paintings dynamically built into a `1 / 2 / 3`-column CSS Grid (`h-64` stage symmetry, `33` full desktop rows), native `<dialog>` lightbox | `nav.js`, `works.js`, `collection.js`, `lightbox.js`, `scroll-top.js` |
+| **Timed Entry** | [`reservation.html`](./reservation.html) | Equal-height 2-panel Grid (`7/5` on `lg:`, `6/6` on `xl:`), semantic admission `<table>`, 4 museum info cards, JS-validated `novalidate` booking form & full-width pass card | `nav.js`, `reservation.js`, `scroll-top.js` |
 
-* **Curated Canon of 99 Works (`image_01.jpg` – `image_99.jpg`)**: Ordered by global recognition (from *Mona Lisa*, *The Starry Night*, *The Scream*, and *The Persistence of Memory* through modern and classical masters), compressed into `85–275 KB` progressive JPEGs (`22.34 MB` total) with `loading="lazy"` on cards `04`–`99`.
-* **Procedural Wall Texture & Adaptive Gold Frame**: Inline SVG `<filter id="wall-grain">` (`<feTurbulence>`) matte wall texture paired with a nine-slice vector frame ([`images/frame.svg`](./images/frame.svg)) applied via CSS `border-image` (`[border-image-slice:32]`).
-* **Synchronized Hero Showcase**: Lookahead image preloading and `.decode()` eliminate transition flicker while Web Animations API (`hero_canvas.animate`) crossfades and blurs both painting and caption as `#hero-frame` resizes smoothly to match `naturalWidth / naturalHeight`.
-* **Native HTML5 `<dialog>` Lightbox**: Accessible full-viewport artwork inspection (`<dialog id="lightbox" closedby="any">`) with `::backdrop` blur, `starting:open:opacity-0` transition, keyboard `Esc` dismissal, and outside-click close handling.
-* **Smart Timed-Entry Booking Engine**: Live calculation (`Weekday Pass €75`, `Weekend Pass €95`, `Student Pass €45`, `Private Vault €290`, optional monograph `+€45`), automatic weekend/weekday tier matching, bidirectional `Private Vault` / `20:30` lock, full-input date picker activation (`showPicker()`), and a full-width horizontal confirmation pass card (`REU-XXXX`).
+---
 
-### ⚙️ Modular JavaScript Architecture
+### 🖥️ Desktop Previews (`1440×900`)
 
-Each interactive responsibility lives in its own `snake_case`, semicolon-free module under [`js/`](./js/), loaded with `defer` only where needed:
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Home Showcase (<code>index.html</code>)</b></td>
+    <td align="center" width="50%"><b>Collection Grid &amp; Hover Spotlight (<code>collection.html</code>)</b></td>
+  </tr>
+  <tr>
+    <td><img src="./images/previews/home_desktop.jpg" alt="REUNION Home Desktop Showcase" width="100%" /></td>
+    <td><img src="./images/previews/collection_desktop.jpg" alt="REUNION Collection 3-Column Grid with Hover Spotlight" width="100%" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Native <code>&lt;dialog&gt;</code> Lightbox Modal</b></td>
+    <td align="center"><b>Scrolled Archive &amp; SVG Progress Ring (<code>#scroll-top</code>)</b></td>
+  </tr>
+  <tr>
+    <td><img src="./images/previews/collection_lightbox.jpg" alt="REUNION Collection Native Dialog Lightbox" width="100%" /></td>
+    <td><img src="./images/previews/collection_scroll_top.jpg" alt="REUNION Collection Scrolled with Scroll-to-Top SVG Progress Ring" width="100%" /></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><b>Hours, Admission Table &amp; Booking Form (<code>reservation.html</code>)</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="./images/previews/reservation_desktop.jpg" alt="REUNION Reservation Desktop Two-Column Layout" width="82%" /></td>
+  </tr>
+</table>
+
+---
+
+### 📱 Responsive Breakpoints (`768px` Tablet & `375px` Mobile)
+
+All three pages follow a **mobile-first** architecture (`sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `2xl: 1536px`) and maintain **0 horizontal overflow** (`scrollWidth === innerWidth`) across every tested viewport.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><b>Mobile Home (<code>375px</code>)</b></td>
+    <td align="center" width="33%"><b>Mobile Collection (<code>375px</code>)</b></td>
+    <td align="center" width="33%"><b>Tablet Collection (<code>768px</code>)</b></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="./images/previews/home_mobile.jpg" alt="REUNION Home Mobile 375px" width="210" /></td>
+    <td align="center" valign="top"><img src="./images/previews/collection_mobile.jpg" alt="REUNION Collection Mobile 375px" width="210" /></td>
+    <td align="center" valign="top"><img src="./images/previews/collection_tablet.jpg" alt="REUNION Collection Tablet 768px" width="270" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Mobile Reservation (<code>375px</code>)</b></td>
+    <td align="center" colspan="2"><b>Tablet Reservation (<code>768px</code>)</b></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="./images/previews/reservation_mobile.jpg" alt="REUNION Reservation Mobile 375px" width="210" /></td>
+    <td align="center" colspan="2" valign="top"><img src="./images/previews/reservation_tablet.jpg" alt="REUNION Reservation Tablet 768px" width="360" /></td>
+  </tr>
+</table>
+
+| Viewport | `index.html` | `collection.html` | `reservation.html` |
+| :--- | :--- | :--- | :--- |
+| **Mobile (`< 640px`)** | Centered header, single-column hero (text above, `h-64` frame below), `10px` frame border | 1-column gallery (`99` rows), `#lightbox` `max-w-[calc(92vw-20px)]` | Stacked panels, 1-column form inputs &amp; info cards, `overflow-x-auto` table scroll |
+| **Tablet (`640px–1023px`)** | Logo left / nav right, `sm:h-72` frame, `sm:border-[14px]`, `md:text-6xl` heading | `sm:grid-cols-2` (2-column grid), `16px` lightbox border | `sm:grid-cols-2` paired form fields &amp; `2×2` museum info cards |
+| **Laptop (`1024px–1279px`)** | `lg:grid-cols-12` (`7` text / `5` artwork), `lg:h-80` frame | `lg:grid-cols-3` (`3` columns, `33` complete rows) | `7 / 5` equal-height panels (`items-stretch`), full-width `lg:col-span-12` feedback |
+| **Desktop (`1280px+`)** | `xl:text-7xl` display heading, `2xl:px-0` aligned to `max-w-7xl` | `2xl:px-0` flush container alignment | Balanced `xl:col-span-6` / `xl:col-span-6` panels, larger table spacing |
+
+---
+
+### 🛡️ Form Validation, Domain Rules & Confirmation Pass
+
+Using `novalidate` on `#reservation-form` suppresses default browser white popups so [`js/reservation.js`](./js/reservation.js) can enforce museum-specific rules, highlight invalid fields in `--border-color` (`#d27024`), announce results via `role="status" aria-live="polite"`, and render a full-width pass card below the two columns (preventing asymmetric vertical stretching).
+
+<table>
+  <tr>
+    <td align="center" width="33%"><b>1. Empty Submit Validation</b></td>
+    <td align="center" width="33%"><b>2. Monday Conservation Rule</b></td>
+    <td align="center" width="33%"><b>3. Confirmed Horizontal Pass</b></td>
+  </tr>
+  <tr>
+    <td><img src="./images/previews/reservation_error_empty.jpg" alt="Empty Reservation Form Validation Errors" width="100%" /></td>
+    <td><img src="./images/previews/reservation_error_monday.jpg" alt="Monday Conservation Closure Error State" width="100%" /></td>
+    <td><img src="./images/previews/reservation_pass_confirmed.jpg" alt="Confirmed Full-Width REU-XXXX Pass Card" width="100%" /></td>
+  </tr>
+  <tr>
+    <td><sub>All invalid fields receive orange borders; the first priority error renders in <code>#form-feedback</code>.</sub></td>
+    <td><sub>Picking a Monday triggers <code>picked_day === 1</code> protection and highlights the Visit Date input.</sub></td>
+    <td><sub><code>Private Vault</code> + <code>2x</code> passes + <code>Monograph</code> calculates <code>€625</code> and prints a <code>REU-XXXX</code> pass.</sub></td>
+  </tr>
+</table>
+
+* **Past-Date Lock & Full-Input Date Picker:** Sets `visit_date_input.min` to today's ISO date and calls `visit_date_input.showPicker()` on click anywhere inside the input box.
+* **Timezone-Safe Day Parsing (`T12:00:00`):** Appends local noon (`T12:00:00`) before calling `.getDay()` or `Intl.DateTimeFormat` so UTC midnight offsets never shift the selected date backward by one day.
+* **Smart Tier & Slot Automation:**
+  * Selecting Saturday/Sunday automatically switches `Weekday Pass` -> `Weekend Pass` (and Tuesday–Friday switches `Weekend Pass` -> `Weekday Pass`).
+  * Bidirectional lock between `Private Vault` and the `20:30 - 20:45` slot; restricted on submit to Fridays and Saturdays (`picked_day === 5 || picked_day === 6`).
+  * `Student Pass` is restricted to Tuesday–Friday (`picked_day !== 0 && picked_day !== 6`), `guests` is validated as an integer in `1..4`, and email is validated by regex.
+* **Live Total & Pass Rendering:** `update_total()` multiplies unit `data-price` by clamped passes (`1..4`) and adds `+€45` when `Hardcover Monograph` is checked. On valid submission, `render_pass()` builds a 12-column horizontal pass card via `createElement` + `replaceChildren()`, scrolls it into view, and resets the form.
+
+---
+
+### 📐 Layout Architecture: Flexbox vs CSS Grid
+
+| Element / Area | Model | Tailwind Classes & Location | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Page Shell (`<body>`)** | Flexbox (Column) | `min-h-dvh flex flex-col` (`index.html:61`) | Expands `<main>` with `flex-1` across the dynamic viewport height |
+| **Header & Navigation** | Flexbox | `flex flex-col sm:flex-row sm:justify-between` (`index.html:79, 93`) | Aligns emblem left and 3 route links right; stacks cleanly on mobile |
+| **Hero Vitrine** | CSS Grid (12-col) | `grid grid-cols-1 lg:grid-cols-12 items-center` (`index.html:113`) | Splits desktop copy (`7` cols) and framed artwork (`5` cols) |
+| **99-Painting Archive** | CSS Grid (1/2/3-col) | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` (`collection.html:125`) | Uniform 2D matrix dividing 99 items cleanly into 33 desktop rows |
+| **Reservation Layout** | CSS Grid (12-col) | `grid grid-cols-1 lg:grid-cols-12 items-stretch` (`reservation.html:121`) | Keeps Admission & Form panels equal height (`min-w-0` prevents table blowout) |
+| **Museum Info Cards** | CSS Grid (1/2-col) | `grid grid-cols-1 sm:grid-cols-2 gap-4` (`reservation.html:229`) | Symmetrical `2×2` grid for facility & security highlights |
+| **Confirmation Pass Card** | CSS Grid (12-col) | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12` (`js/reservation.js:146`) | Aligns guest name (`5`), date (`3`), window (`2`), and total fee (`2`) horizontally |
+
+---
+
+### 🏛️ Visual Engineering, Performance & Modular JavaScript
+
+```mermaid
+flowchart LR
+    NAV["nav.js<br/>Active route underline"] --> PAGES["index.html · collection.html · reservation.html"]
+    TOP["scroll-top.js<br/>250px reveal + SVG progress ring"] --> PAGES
+    WORKS["works.js<br/>99-item Single Source of Truth"] --> HERO["hero.js<br/>Fisher-Yates · decode() · fit_frame()"]
+    WORKS --> COLL["collection.js<br/>createElement + DocumentFragment + lazy"]
+    COLL --> LB["lightbox.js<br/>Event delegation + native &lt;dialog&gt;"]
+    RES["reservation.js<br/>Live pricing · rules · REU-XXXX pass"] --> PAGES
+```
+
+* **Curated Canon of 99 Works (`image_01.jpg` – `image_99.jpg`):** Ordered by global recognition (starting from *Mona Lisa*, *The Starry Night*, *The Scream*, and *The Persistence of Memory*), compressed into `85.04–274.73 KiB` JPEGs (`22.33 MiB` total).
+* **Procedural Wall Texture & Nine-Slice Gold Frame:** Inline SVG `<filter id="wall-grain">` (`<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3">`, `opacity-[0.075]`, `pointer-events-none`) adds matte plaster grain without network requests. All 99 paintings remain uncropped and frameless; a single `96×96` vector [`images/frame.svg`](./images/frame.svg) with 9 molding layers and 45-degree miter seams is stretched across any aspect ratio via CSS `[border-image-slice:32]`.
+* **Synchronized Hero Showcase ([`js/hero.js`](./js/hero.js)):**
+  * Starts on *Mona Lisa* with pre-measured `{ naturalWidth: 960, naturalHeight: 1431 }` bounds to eliminate Cumulative Layout Shift (`CLS = 0`), then shuffles all 99 indices via non-repeating Fisher–Yates (`build_deck`).
+  * Uses lazy lookahead preloading (`get_image`), `document.hidden` tab-pause protection, `await next_img.decode()`, double `requestAnimationFrame`, `offsetHeight` forced reflow on instant resize, and Web Animations API (`hero_canvas.animate`) to peak `blur(12px)` at `250ms` right as `#hero-title` and `#hero-artist` swap.
+* **High-Speed Gallery & Native Lightbox ([`js/collection.js`](./js/collection.js), [`js/lightbox.js`](./js/lightbox.js)):**
+  * Builds all 99 cards using `createElement` + `textContent` (zero `innerHTML`, XSS-safe) inside a `DocumentFragment` (single DOM insertion / 1 reflow), applying `loading="lazy"` to indices `>= 3`.
+  * Uses `max-w-[90%] -> max-w-full` and `max-h-[calc(16rem*0.9-20px)] -> max-h-[calc(16rem-20px)]` (`cubic-bezier(0.22,1,0.36,1)`) instead of `transform: scale()` so frame borders stay crisp.
+  * Attaches a single delegated `click` listener (`e.target.closest('article.group')`) on `#collection-grid` to open `<dialog id="lightbox" closedby="any">` via `showModal()`, with `@starting-style` (`starting:open:opacity-0`) fade-in and a `pointerdown`/`pointerup` `getBoundingClientRect()` outside-click fallback for older browsers.
+* **Route Highlighting & Scroll Progress ([`js/nav.js`](./js/nav.js), [`js/scroll-top.js`](./js/scroll-top.js)):**
+  * `nav.js` extracts `location.pathname.split('/').pop() || 'index.html'` (supporting root GitHub Pages URLs) and highlights the matching `<nav>` link.
+  * `scroll-top.js` uses a `{ passive: true }` scroll listener, reveals `#scroll-top` past `250px`, and updates `strokeDashoffset` on a `r="20"` SVG circle (`2πr ≈ 125.66`, `-rotate-90`) in real time.
 
 | Module | Role | Pages | Key Highlights |
 | :--- | :--- | :--- | :--- |
-| [`nav.js`](./js/nav.js) | Active link state | All 3 pages | Parses `location.pathname` to highlight the current route |
-| [`works.js`](./js/works.js) | Exhibition catalog | `index.html`, `collection.html` | Single-source 99-item metadata catalog (`src`, `title`, `artist`) |
-| [`hero.js`](./js/hero.js) | Slideshow & framing | `index.html` | Lookahead `get_image()`, Fisher–Yates `build_deck`, `fit_frame()`, `next_slide()` |
-| [`collection.js`](./js/collection.js) | Gallery DOM builder | `collection.html` | Dynamically builds 99 accessible cards via `createElement` + `DocumentFragment` |
-| [`lightbox.js`](./js/lightbox.js) | Artwork modal | `collection.html` | Event-delegated `<dialog>` trigger on `#collection-grid` & backdrop dismissal |
-| [`reservation.js`](./js/reservation.js) | Booking validation & pass UI | `reservation.html` | `update_total()`, Monday closure / day-slot rules, `render_error()`, `render_pass()` |
-| [`scroll-top.js`](./js/scroll-top.js) | Floating return trigger | All 3 pages | `250px` reveal threshold with live SVG `<circle>` scroll-progress ring |
+| [`nav.js`](./js/nav.js) | Active link state | All 3 pages | Parses `location.pathname` with `index.html` root fallback |
+| [`works.js`](./js/works.js) | Exhibition catalog | `index.html`, `collection.html` | Single-source 99-item metadata array (`src`, `title`, `artist`) |
+| [`hero.js`](./js/hero.js) | Slideshow & framing | `index.html` | `get_image()`, Fisher–Yates `build_deck()`, `fit_frame()`, `next_slide()` |
+| [`collection.js`](./js/collection.js) | Gallery DOM builder | `collection.html` | XSS-safe `createElement` + `DocumentFragment` + `loading="lazy"` |
+| [`lightbox.js`](./js/lightbox.js) | Artwork modal | `collection.html` | Event delegation (`closest`), `showModal()`, `pointerdown/up` fallback |
+| [`reservation.js`](./js/reservation.js) | Booking & validation | `reservation.html` | `update_total()`, Monday/weekend/vault rules, `showPicker()`, `render_pass()` |
+| [`scroll-top.js`](./js/scroll-top.js) | Floating return trigger | All 3 pages | `250px` reveal threshold + live `125.66` SVG `<circle>` progress ring |
 
-### 🎨 Design System & W3C Validation
+---
 
-* **Palette Tokens (CSS Custom Properties on `<body>`)**: `#080706` deep warm obsidian gallery wall, `#d27024` warm burnished orange accent (`#bc5f1b` darker matte hover), `#f4efe6` museum ivory ink, `#d1cac0` limestone secondary ink, `#9c9488` travertine metadata, `#2b2722` bronze hairline borders, `#100e0c` / `#0b0908` / `#6e6557` obsidian secondary controls.
-* **Typography & Compliance**: `Cormorant Garamond` display headings paired with `Inter` UI body copy (`tabular-nums` inside pricing/schedule cells); passes **W3C Nu HTML5 Validator** with **0 errors** across all three pages.
+### 🎨 Design System, Accessibility & W3C Validation
+
+All 15 palette tokens are declared as CSS Custom Properties directly on `<body>` and consumed via `var(--...)`:
+
+| Token | Value | Role & WCAG Contrast vs `#080706` |
+| :--- | :--- | :--- |
+| `--background-color` | `#080706` | Deep warm obsidian gallery wall & primary button ink |
+| `--border-color` | `#d27024` | Burnished orange accent, active underline, primary CTA (`5.83:1` AA) |
+| `--primary-hover-color` | `#bc5f1b` | Matte darkened hover state for primary CTAs (`4.59:1` AA) |
+| `--text-color` | `#f4efe6` | Museum ivory primary headings & body (`17.57:1` AAA) |
+| `--secondary-text-color` | `#d1cac0` | Limestone secondary labels & navigation (`12.38:1` AAA) |
+| `--muted-text-color` | `#9c9488` | Travertine captions, descriptions & footnotes (`6.71:1` AA/AAA-large) |
+| `--subtle-border-color` | `#2b2722` | Hairline bronze borders for panels, tables & inputs |
+| `--secondary-bg-color` / `--secondary-hover-bg-color` / `--secondary-border-color` | `#100e0c` / `#0b0908` / `#6e6557` | Obsidian secondary button, feedback banner & pass card surfaces |
+| `--frame-bg-color` / `--frame-border-color` | `#1f1608` / `#8f5116` | Dark wood canvas backing & fallback frame border |
+| `--spotlight-color` / `--backdrop-color` | `rgba(218,118,44,0.18)` / `rgba(8,7,6,0.92)` | Warm gallery spotlight glow & blurred modal/button backdrop |
+| `--hover-bg-color` | `#e5dfd5` | Reserved light-stone hover token |
+
+* **Typography, Accessibility & Compliance:** Pairs `Cormorant Garamond` display headings with `Inter` UI copy (`tabular-nums` on pricing/schedules); includes `aria-hidden="true"` on decorative SVGs, `caption.sr-only` + `scope="col"` + `tabindex="0" role="region"` on the admission table, `role="status" aria-live="polite"` on booking feedback, `min-h-11` touch targets, `select-none` with `select-text` on inputs/pass IDs, `[color-scheme:dark]` native controls, and passes **W3C Nu HTML5 Validator** with **0 HTML errors** across all three pages.
 
 ---
 
@@ -115,7 +258,8 @@ basics_of_web_and_mobile_application/
 ├── images/
 │   ├── logo.png                    # Voronoi REUNION emblem (256x256, 11 KB)
 │   ├── frame.svg                   # 96x96 nine-slice gold museum frame vector
-│   └── image_01.jpg ... image_99.jpg  # 99 optimized artworks (85–275 KB each, 22.34 MB total)
+│   ├── previews/                   # Desktop, tablet, mobile, error & pass card screenshots (13 JPEGs)
+│   └── image_01.jpg ... image_99.jpg  # 99 optimized artworks (85.04–274.73 KiB each, 22.33 MiB total)
 ├── exercise-01/
 │   └── Main.kt                     # Pure Kotlin console application (Book & LibraryManager)
 ├── exercise-02/
